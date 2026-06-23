@@ -31,7 +31,7 @@ import org.apache.maven.plugins.dependency.testUtils.stubs.DependencyProjectStub
 import org.apache.maven.plugins.dependency.utils.ResolverUtil;
 import org.apache.maven.project.MavenProject;
 import org.eclipse.aether.RepositorySystem;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 
@@ -83,7 +83,7 @@ public class TestListClassesMojo extends AbstractDependencyMojoTestCase {
         mojo.execute();
 
         Mockito.verify(log, Mockito.times(expectedLogArgs.size())).info(infoArgsCaptor.capture());
-        Assert.assertEquals(expectedLogArgs, infoArgsCaptor.getAllValues());
+        Assertions.assertEquals(expectedLogArgs, infoArgsCaptor.getAllValues());
     }
 
     public void testListClassesNotTransitiveByGAV() throws Exception {
@@ -111,7 +111,7 @@ public class TestListClassesMojo extends AbstractDependencyMojoTestCase {
         mojo.execute();
 
         Mockito.verify(log, Mockito.times(expectedLogArgs.size())).info(infoArgsCaptor.capture());
-        Assert.assertEquals(expectedLogArgs, infoArgsCaptor.getAllValues());
+        Assertions.assertEquals(expectedLogArgs, infoArgsCaptor.getAllValues());
     }
 
     public void testListClassesTransitive() throws Exception {
@@ -136,7 +136,7 @@ public class TestListClassesMojo extends AbstractDependencyMojoTestCase {
         mojo.execute();
 
         Mockito.verify(log, Mockito.times(expectedLogArgs.size())).info(infoArgsCaptor.capture());
-        Assert.assertEquals(expectedLogArgs, infoArgsCaptor.getAllValues());
+        Assertions.assertEquals(expectedLogArgs, infoArgsCaptor.getAllValues());
     }
 
     public void testListClassesTransitiveByGAV() throws Exception {
@@ -162,6 +162,6 @@ public class TestListClassesMojo extends AbstractDependencyMojoTestCase {
         mojo.execute();
 
         Mockito.verify(log, Mockito.times(expectedLogArgs.size())).info(infoArgsCaptor.capture());
-        Assert.assertEquals(expectedLogArgs, infoArgsCaptor.getAllValues());
+        Assertions.assertEquals(expectedLogArgs, infoArgsCaptor.getAllValues());
     }
 }

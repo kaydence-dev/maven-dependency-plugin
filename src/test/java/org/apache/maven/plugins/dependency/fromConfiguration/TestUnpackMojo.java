@@ -39,7 +39,7 @@ import org.apache.maven.plugins.dependency.utils.markers.UnpackFileMarkerHandler
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.archiver.manager.ArchiverManager;
 
-import static org.junit.Assert.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class TestUnpackMojo extends AbstractDependencyMojoTestCase {
 
@@ -513,10 +513,10 @@ public class TestUnpackMojo extends AbstractDependencyMojoTestCase {
                 Files.getLastModifiedTime(unpackedFile.toPath()).toMillis();
 
         assertNotEquals(
-                "unpackedFile '" + unpackedFile + "' lastModified() == " + markerLastModifiedMillis
-                        + ": should be different",
                 markerLastModifiedMillis,
-                unpackedFileLastModifiedMillis);
+                unpackedFileLastModifiedMillis,
+                "unpackedFile '" + unpackedFile + "' lastModified() == " + markerLastModifiedMillis
+                        + ": should be different");
     }
 
     public void assertUnpacked(ArtifactItem item, boolean overWrite) throws Exception {
