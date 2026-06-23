@@ -17,3 +17,6 @@ out/
 .checkstyle
 /dependency-reduced-pom.xml
 .factorypath
+
+# graphify knowledge graph (kaydence tooling)
+graphify-out/

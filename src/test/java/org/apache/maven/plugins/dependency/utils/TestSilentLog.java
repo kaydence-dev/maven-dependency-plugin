@@ -19,12 +19,12 @@
 package org.apache.maven.plugins.dependency.utils;
 
 import org.apache.maven.plugin.logging.Log;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-public class TestSilentLog {
+class TestSilentLog {
 
     @Test
-    public void testLog() {
+    protected void testLog() {
         Log log = new DependencySilentLog();
         String text = "Text";
         Throwable e = new RuntimeException();

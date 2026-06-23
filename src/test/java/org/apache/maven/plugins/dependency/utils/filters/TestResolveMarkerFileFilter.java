@@ -23,7 +23,6 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-import junit.framework.TestCase;
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.plugin.MojoExecutionException;
@@ -32,11 +31,17 @@ import org.apache.maven.plugin.testing.SilentLog;
 import org.apache.maven.plugins.dependency.testUtils.DependencyArtifactStubFactory;
 import org.apache.maven.plugins.dependency.utils.markers.SourcesFileMarkerHandler;
 import org.apache.maven.shared.artifact.filter.collection.ArtifactFilterException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author brianf
  */
-public class TestResolveMarkerFileFilter extends TestCase {
+public class TestResolveMarkerFileFilter {
     Set<Artifact> artifacts = new HashSet<>();
 
     Log log = new SilentLog();
@@ -45,8 +50,8 @@ public class TestResolveMarkerFileFilter extends TestCase {
 
     DependencyArtifactStubFactory fact;
 
+    @BeforeEach
     protected void setUp() throws Exception {
-        super.setUp();
 
         outputFolder = new File("target/markers/");
         FileUtils.deleteDirectory(outputFolder);
@@ -56,10 +61,12 @@ public class TestResolveMarkerFileFilter extends TestCase {
         artifacts = fact.getReleaseAndSnapshotArtifacts();
     }
 
+    @AfterEach
     protected void tearDown() throws IOException {
         FileUtils.deleteDirectory(outputFolder);
     }
 
+    @Test
     public void testResolveFile() throws IOException, ArtifactFilterException, MojoExecutionException {
         SourcesFileMarkerHandler handler = new SourcesFileMarkerHandler(outputFolder);
 

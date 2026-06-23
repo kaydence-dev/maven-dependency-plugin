@@ -41,6 +41,14 @@ import org.apache.maven.plugins.dependency.utils.markers.DefaultFileMarkerHandle
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.archiver.manager.ArchiverManager;
 import org.eclipse.aether.RepositorySystem;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
 
@@ -50,6 +58,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
 
     UnpackDependenciesMojo mojo;
 
+    @BeforeEach
     protected void setUp() throws Exception {
         // required for mojo lookups to work
         super.setUp("unpack-dependencies", true, false);
@@ -94,6 +103,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         setVariableValueToObject(mojo, "artifactHandlerManager", manager);
     }
 
+    @AfterEach
     protected void tearDown() {
         super.tearDown();
 
@@ -131,6 +141,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testMojo() throws Exception {
         mojo.execute();
         for (Artifact artifact : mojo.getProject().getArtifacts()) {
@@ -138,6 +149,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testNoTransitive() throws Exception {
         mojo.excludeTransitive = true;
         mojo.execute();
@@ -146,6 +158,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeType() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getTypedArchiveArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -157,6 +170,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeProvidedScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -170,6 +184,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeSystemScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -183,6 +198,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeCompileScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -195,6 +211,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeTestScope() throws IOException, MojoFailureException {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -208,6 +225,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeRuntimeScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -220,6 +238,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeType() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getTypedArchiveArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -248,6 +267,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testSubPerType() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getTypedArchiveArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -259,6 +279,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testSubPerArtifact() throws Exception {
         mojo.useSubDirectoryPerArtifact = true;
         mojo.execute();
@@ -268,6 +289,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testSubPerArtifactAndType() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getTypedArchiveArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -280,6 +302,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testSubPerArtifactRemoveVersion() throws Exception {
         mojo.useSubDirectoryPerArtifact = true;
         mojo.stripVersion = true;
@@ -290,6 +313,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testSubPerArtifactAndTypeRemoveVersion() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getTypedArchiveArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -303,6 +327,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeCompileScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -315,6 +340,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeTestScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -328,6 +354,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeRuntimeScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -340,6 +367,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeprovidedScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -351,6 +379,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludesystemScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -363,6 +392,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeArtifactId() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getArtifactArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -387,6 +417,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeArtifactId() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getArtifactArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -401,6 +432,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeGroupId() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getGroupIdArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -412,6 +444,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeGroupId() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getGroupIdArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -439,14 +472,17 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testCDMClassifier() throws Exception {
         dotestClassifierType("jdk14", null);
     }
 
+    @Test
     public void testCDMType() throws Exception {
         dotestClassifierType(null, "zip");
     }
 
+    @Test
     public void testCDMClassifierType() throws Exception {
         dotestClassifierType("jdk14", "war");
     }
@@ -491,6 +527,7 @@ public class TestUnpackDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testArtifactResolutionException() throws MojoFailureException {
         dotestArtifactExceptions();
     }

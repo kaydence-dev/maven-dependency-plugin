@@ -19,13 +19,13 @@ package hello;
  * under the License.
  */
 
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class HelloTest {
+class HelloTest {
 
   @Test
-  public void testAdd() {
+  protected void testAdd() {
     assertEquals( 1 + 1, 2 );
   }
 

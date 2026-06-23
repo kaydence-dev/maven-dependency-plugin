@@ -37,6 +37,11 @@ import org.apache.maven.plugin.testing.stubs.MavenProjectStub;
 import org.apache.maven.plugin.testing.stubs.StubArtifactRepository;
 import org.apache.maven.plugins.dependency.AbstractDependencyMojoTestCase;
 import org.apache.maven.plugins.dependency.testUtils.DependencyArtifactStubFactory;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author brianf
@@ -53,6 +58,7 @@ public class TestClassifierTypeTranslator extends AbstractDependencyMojoTestCase
     private ArtifactHandlerManager artifactHandlerManager;
 
     @Override
+    @BeforeEach
     protected void setUp() throws Exception {
         super.setUp("classifiertype-translator", false);
 
@@ -74,10 +80,12 @@ public class TestClassifierTypeTranslator extends AbstractDependencyMojoTestCase
         installLocalRepository(legacySupport);
     }
 
+    @Test
     public void testNullClassifier() {
         doTestNullEmptyClassifier(null);
     }
 
+    @Test
     public void testEmptyClassifier() {
         doTestNullEmptyClassifier("");
     }
@@ -108,10 +116,12 @@ public class TestClassifierTypeTranslator extends AbstractDependencyMojoTestCase
         }
     }
 
+    @Test
     public void testNullType() {
         doTestNullEmptyType(null);
     }
 
+    @Test
     public void testEmptyType() {
         doTestNullEmptyType("");
     }
@@ -142,6 +152,7 @@ public class TestClassifierTypeTranslator extends AbstractDependencyMojoTestCase
         }
     }
 
+    @Test
     public void testClassifierAndType() {
         String classifier = "jdk14";
         String type = "sources";
@@ -166,6 +177,7 @@ public class TestClassifierTypeTranslator extends AbstractDependencyMojoTestCase
         }
     }
 
+    @Test
     public void testGetterSetter() {
         String classifier = "class";
         String type = "type";

@@ -38,12 +38,21 @@ import org.apache.maven.plugins.dependency.utils.ResolverUtil;
 import org.apache.maven.plugins.dependency.utils.markers.DefaultFileMarkerHandler;
 import org.apache.maven.project.MavenProject;
 import org.eclipse.aether.RepositorySystem;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
 
     CopyDependenciesMojo mojo;
 
     @Override
+    @BeforeEach
     protected void setUp() throws Exception {
         // required for mojo lookups to work
         super.setUp("copy-dependencies", true, false);
@@ -87,6 +96,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         assertFalse(handle.isMarkerSet());
     }
 
+    @Test
     public void testCopyArtifactFile() throws Exception {
         final Artifact srcArtifact = new ArtifactStub();
         srcArtifact.setGroupId("org.apache.maven.plugins");
@@ -108,6 +118,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of an error
      */
+    @Test
     public void testMojo() throws Exception {
         mojo.execute();
         Set<Artifact> artifacts = mojo.getProject().getArtifacts();
@@ -121,6 +132,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testStripVersion() throws Exception {
         mojo.stripVersion = true;
         mojo.execute();
@@ -133,6 +145,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testStripClassifier() throws Exception {
         mojo.stripClassifier = true;
         mojo.execute();
@@ -145,6 +158,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testUseBaseVersion() throws Exception {
         mojo.useBaseVersion = true;
         mojo.execute();
@@ -157,6 +171,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testNoTransitive() throws Exception {
         mojo.excludeTransitive = true;
         mojo.execute();
@@ -169,6 +184,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeType() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getTypedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -183,6 +199,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeType() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getTypedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -211,6 +228,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeArtifactId() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getArtifactArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -225,6 +243,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeArtifactId() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getArtifactArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -253,6 +272,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeGroupId() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getGroupIdArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -280,6 +300,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeGroupId() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getGroupIdArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -295,6 +316,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeMultipleGroupIds() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getGroupIdArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -311,6 +333,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeClassifier() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getClassifiedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -325,6 +348,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testIncludeClassifier() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getClassifiedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -353,6 +377,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testSubPerType() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getTypedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -369,14 +394,17 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testCDMClassifier() throws Exception {
         dotestClassifierType("jdk14", null);
     }
 
+    @Test
     public void testCDMType() throws Exception {
         dotestClassifierType(null, "sources");
     }
 
+    @Test
     public void testCDMClassifierType() throws Exception {
         dotestClassifierType("jdk14", "sources");
     }
@@ -423,6 +451,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testArtifactResolutionException() throws MojoFailureException {
         dotestArtifactExceptions();
     }
@@ -441,11 +470,13 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
     }
 
     /*
-     * public void testOverwrite() { stubFactory.setCreateFiles( false ); Artifact artifact =
+     * @Test
+    public void testOverwrite() { stubFactory.setCreateFiles( false ); Artifact artifact =
      * stubFactory.createArtifact( "test", "artifact", "1.0" ); File testFile = new File( getBasedir() +
      * File.separatorChar + "target/test-classes/unit/copy-dependencies-test/test.zip" ); }
      */
 
+    @Test
     public void testDontOverWriteRelease()
             throws MojoExecutionException, InterruptedException, IOException, MojoFailureException {
 
@@ -476,6 +507,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         assertEquals(time, copiedFile.lastModified());
     }
 
+    @Test
     public void testOverWriteRelease() throws MojoExecutionException, IOException, MojoFailureException {
 
         Set<Artifact> artifacts = new HashSet<>();
@@ -505,6 +537,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         assertEquals(1000L, timeCopyNow);
     }
 
+    @Test
     public void testDontOverWriteSnap() throws MojoExecutionException, IOException, MojoFailureException {
 
         Set<Artifact> artifacts = new HashSet<>();
@@ -534,6 +567,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         assertEquals(2000L, timeCopyNow);
     }
 
+    @Test
     public void testOverWriteSnap() throws MojoExecutionException, IOException, MojoFailureException {
 
         Set<Artifact> artifacts = new HashSet<>();
@@ -563,12 +597,14 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         assertEquals(1000L, timeCopyNow);
     }
 
+    @Test
     public void testGetDependencies() throws MojoExecutionException {
         assertEquals(
                 mojo.getResolvedDependencies(true).toString(),
                 mojo.getDependencySets(true).getResolvedDependencies().toString());
     }
 
+    @Test
     public void testExcludeProvidedScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -587,6 +623,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeSystemScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -605,6 +642,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeCompileScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -621,6 +659,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeTestScope() throws IOException, MojoFailureException {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -634,6 +673,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testExcludeRuntimeScope() throws Exception {
         mojo.getProject().setArtifacts(stubFactory.getScopedArtifacts());
         mojo.getProject().setDependencyArtifacts(new HashSet<>());
@@ -650,6 +690,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testCopyPom() throws Exception {
         mojo.setCopyPom(true);
 
@@ -667,6 +708,7 @@ public class TestCopyDependenciesMojo extends AbstractDependencyMojoTestCase {
         }
     }
 
+    @Test
     public void testPrependGroupId() throws Exception {
         mojo.prependGroupId = true;
         mojo.execute();

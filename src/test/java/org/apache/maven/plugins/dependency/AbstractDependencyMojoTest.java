@@ -22,17 +22,19 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-import junit.framework.TestCase;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.project.ProjectBuildingRequest;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.apache.maven.plugins.dependency.AbstractDependencyMojoTest.ConcreteDependencyMojo.createConcreteDependencyMojoWithArtifactRepositories;
 import static org.apache.maven.plugins.dependency.AbstractDependencyMojoTest.ConcreteDependencyMojo.createConcreteDependencyMojoWithPluginRepositories;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-public class AbstractDependencyMojoTest extends TestCase {
+public class AbstractDependencyMojoTest {
     private MavenSession session = mock(MavenSession.class);
 
     private ProjectBuildingRequest buildingRequest = mock(ProjectBuildingRequest.class);
@@ -72,7 +74,7 @@ public class AbstractDependencyMojoTest extends TestCase {
         protected void doExecute() {}
     }
 
-    @Override
+    @BeforeEach
     protected void setUp() throws Exception {
         pluginRepos.add(newRepositoryWithId("pr-central"));
         pluginRepos.add(newRepositoryWithId("pr-plugins"));
@@ -91,6 +93,7 @@ public class AbstractDependencyMojoTest extends TestCase {
         return repo;
     }
 
+    @Test
     public void testNewResolveArtifactProjectBuildingRequestRemoteRepositoriesSize()
             throws NoSuchFieldException, IllegalAccessException {
         AbstractDependencyMojo mojo = createConcreteDependencyMojoWithArtifactRepositories(session, artifactRepos);
@@ -101,6 +104,7 @@ public class AbstractDependencyMojoTest extends TestCase {
         assertEquals(3, rrepos.size());
     }
 
+    @Test
     public void testNewResolveArtifactProjectBuildingRequestRemoteRepositoriesContents()
             throws NoSuchFieldException, IllegalAccessException {
         AbstractDependencyMojo mojo = createConcreteDependencyMojoWithArtifactRepositories(session, artifactRepos);
@@ -113,6 +117,7 @@ public class AbstractDependencyMojoTest extends TestCase {
         assertEquals("ar-staging", rrepos.get(2).getId());
     }
 
+    @Test
     public void testNewResolvePluginProjectBuildingRequestRemoteRepositoriesSize()
             throws NoSuchFieldException, IllegalAccessException {
         AbstractDependencyMojo mojo = createConcreteDependencyMojoWithPluginRepositories(session, pluginRepos);
@@ -123,6 +128,7 @@ public class AbstractDependencyMojoTest extends TestCase {
         assertEquals(2, rrepos.size());
     }
 
+    @Test
     public void testNewResolvePluginProjectBuildingRequestRemoteRepositoriesContents()
             throws NoSuchFieldException, IllegalAccessException {
         AbstractDependencyMojo mojo = createConcreteDependencyMojoWithPluginRepositories(session, pluginRepos);
