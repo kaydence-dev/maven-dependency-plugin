@@ -43,10 +43,17 @@ import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jetty.server.handler.ContextHandler;
 import org.eclipse.jetty.server.handler.ResourceHandler;
 import org.eclipse.jetty.util.security.Constraint;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class TestGetMojo extends AbstractDependencyMojoTestCase {
     private GetMojo mojo;
 
+    @BeforeEach
     protected void setUp() throws Exception {
         // required for mojo lookups to work
         super.setUp("markers", false);
@@ -80,6 +87,7 @@ public class TestGetMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of errors
      */
+    @Test
     public void testTransitive() throws Exception {
         // Set properties, transitive = default value = true
         setVariableValueToObject(mojo, "transitive", Boolean.FALSE);
@@ -100,6 +108,7 @@ public class TestGetMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of errors
      */
+    @Test
     public void testRemoteRepositories() throws Exception {
         setVariableValueToObject(
                 mojo,
@@ -118,6 +127,7 @@ public class TestGetMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of errors
      */
+    @Test
     public void testRemoteRepositoriesAuthentication() throws Exception {
         org.eclipse.jetty.server.Server server = createServer();
         try {
@@ -145,6 +155,7 @@ public class TestGetMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of errors
      */
+    @Test
     public void testParseRepository() throws Exception {
         ArtifactRepositoryPolicy policy = null;
         ArtifactRepository repo =

@@ -23,7 +23,6 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-import junit.framework.TestCase;
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.plugin.MojoExecutionException;
@@ -32,11 +31,18 @@ import org.apache.maven.plugin.testing.SilentLog;
 import org.apache.maven.plugins.dependency.testUtils.DependencyArtifactStubFactory;
 import org.apache.maven.plugins.dependency.utils.markers.DefaultFileMarkerHandler;
 import org.apache.maven.shared.artifact.filter.collection.ArtifactFilterException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author brianf
  */
-public class TestMarkerFileFilter extends TestCase {
+public class TestMarkerFileFilter {
     Set<Artifact> artifacts = new HashSet<>();
 
     Log log = new SilentLog();
@@ -45,8 +51,8 @@ public class TestMarkerFileFilter extends TestCase {
 
     DependencyArtifactStubFactory fact;
 
+    @BeforeEach
     protected void setUp() throws Exception {
-        super.setUp();
 
         outputFolder = new File("target/markers/");
         FileUtils.deleteDirectory(outputFolder);
@@ -56,10 +62,12 @@ public class TestMarkerFileFilter extends TestCase {
         artifacts = fact.getReleaseAndSnapshotArtifacts();
     }
 
+    @AfterEach
     protected void tearDown() throws IOException {
         FileUtils.deleteDirectory(outputFolder);
     }
 
+    @Test
     public void testMarkerFile() throws ArtifactFilterException {
 
         MarkerFileFilter filter = new MarkerFileFilter(true, true, false, new DefaultFileMarkerHandler(outputFolder));
@@ -72,6 +80,7 @@ public class TestMarkerFileFilter extends TestCase {
         assertEquals(2, result.size());
     }
 
+    @Test
     public void testMarkerSnapshots() throws ArtifactFilterException, MojoExecutionException, IOException {
 
         DefaultFileMarkerHandler handler = new DefaultFileMarkerHandler(fact.getSnapshotArtifact(), outputFolder);
@@ -89,6 +98,7 @@ public class TestMarkerFileFilter extends TestCase {
         assertFalse(outputFolder.exists());
     }
 
+    @Test
     public void testMarkerRelease() throws IOException, ArtifactFilterException, MojoExecutionException {
         DefaultFileMarkerHandler handler = new DefaultFileMarkerHandler(fact.getReleaseArtifact(), outputFolder);
         handler.setMarker();
@@ -106,6 +116,7 @@ public class TestMarkerFileFilter extends TestCase {
         assertFalse(outputFolder.exists());
     }
 
+    @Test
     public void testMarkerTimestamp() throws IOException, MojoExecutionException, ArtifactFilterException {
         // filter includes release artifact because no marker present
         // filter includes snapshot artifact because it is newer than marker
@@ -141,6 +152,7 @@ public class TestMarkerFileFilter extends TestCase {
         assertFalse(outputFolder.exists());
     }
 
+    @Test
     public void testGettersSetters() {
         MarkerFileFilter filter = new MarkerFileFilter(true, false, true, new DefaultFileMarkerHandler(outputFolder));
         assertTrue(filter.isOverWriteReleases());

@@ -28,11 +28,21 @@ import org.apache.maven.plugins.dependency.AbstractDependencyMojoTestCase;
 import org.apache.maven.plugins.dependency.testUtils.stubs.DependencyProjectStub;
 import org.apache.maven.plugins.dependency.utils.DependencyUtil;
 import org.apache.maven.project.MavenProject;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class TestBuildClasspathMojo extends AbstractDependencyMojoTestCase {
 
     private BuildClasspathMojo mojo;
 
+    @BeforeEach
     protected void setUp() throws Exception {
         // required for mojo lookups to work
         super.setUp("build-classpath", true);
@@ -53,6 +63,7 @@ public class TestBuildClasspathMojo extends AbstractDependencyMojoTestCase {
     /**
      * Tests the proper discovery and configuration of the mojo.
      */
+    @Test
     public void testEnvironment() throws Exception {
         MavenProject project = mojo.getProject();
 
@@ -107,6 +118,7 @@ public class TestBuildClasspathMojo extends AbstractDependencyMojoTestCase {
         assertNotNull(propertyValue);
     }
 
+    @Test
     public void testPath() throws Exception {
 
         LegacySupport legacySupport = lookup(LegacySupport.class);

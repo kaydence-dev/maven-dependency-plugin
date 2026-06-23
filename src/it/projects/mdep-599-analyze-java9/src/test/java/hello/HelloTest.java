@@ -20,13 +20,13 @@ package hello;
  */
 
 import static org.hamcrest.CoreMatchers.is;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class HelloTest {
+class HelloTest {
 
   @Test
-  public void add() {
+  protected void add() {
     assertThat(1 + 1, is(2));
   }
 

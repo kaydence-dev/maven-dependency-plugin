@@ -22,13 +22,19 @@ import java.io.IOException;
 
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.plugins.dependency.AbstractDependencyMojoTestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestArtifactItem extends AbstractDependencyMojoTestCase {
 
+    @BeforeEach
     protected void setUp() throws Exception {
         setUp("artifactItems", false);
     }
 
+    @Test
     public void testArtifactItemConstructor() throws IOException {
         Artifact artifact = stubFactory.createArtifact("g", "a", "1.0", Artifact.SCOPE_COMPILE, "jar", "one");
 
@@ -42,6 +48,7 @@ public class TestArtifactItem extends AbstractDependencyMojoTestCase {
         assertEquals(item.getType(), artifact.getType());
     }
 
+    @Test
     public void testArtifactItemDefaultType() {
         ArtifactItem item = new ArtifactItem();
         // check type default

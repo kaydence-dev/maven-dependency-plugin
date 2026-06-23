@@ -19,14 +19,18 @@
 package org.apache.maven.plugins.dependency.utils;
 
 import org.apache.maven.plugins.dependency.AbstractDependencyMojoTestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class TestDependencyStatusSets extends AbstractDependencyMojoTestCase {
 
+    @BeforeEach
     protected void setUp() throws Exception {
         // required for mojo lookups to work
         super.setUp("dss", true);
     }
 
+    @Test
     public void testDependencyStatusSettersGetters() {
         /*
          * DependencyStatusSets dss = new DependencyStatusSets(); Set set = new HashSet(); dss.setResolvedDependencies(
@@ -38,6 +42,7 @@ public class TestDependencyStatusSets extends AbstractDependencyMojoTestCase {
          */
     }
 
+    @Test
     public void testDependencyStatusConstructor() {
         /*
          * Set r = new HashSet(); Set u = new HashSet(); Set s = new HashSet(); DependencyStatusSets dss = new

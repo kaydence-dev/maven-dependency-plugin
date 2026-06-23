@@ -28,14 +28,18 @@ import org.apache.maven.plugin.testing.stubs.MavenProjectStub;
 import org.apache.maven.plugins.dependency.AbstractDependencyMojoTestCase;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.shared.artifact.filter.resolve.Node;
+import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 import static java.util.Collections.singletonList;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class ExcludeReactorProjectsDependencyFilterTest extends AbstractDependencyMojoTestCase {
+    @Test
     public void testReject() {
         final Artifact artifact1 = new ArtifactStub();
         artifact1.setGroupId("org.apache.maven.plugins");
@@ -67,6 +71,7 @@ public class ExcludeReactorProjectsDependencyFilterTest extends AbstractDependen
         assertFalse(filter.accept(node, Collections.emptyList()));
     }
 
+    @Test
     public void testRejectWithLogging() {
         final Artifact artifact1 = new ArtifactStub();
         artifact1.setGroupId("org.apache.maven.plugins");
@@ -102,6 +107,7 @@ public class ExcludeReactorProjectsDependencyFilterTest extends AbstractDependen
         assertTrue(captor.getValue().contains("Skipped dependency"));
     }
 
+    @Test
     public void testAccept() {
         final Artifact artifact1 = new ArtifactStub();
         artifact1.setGroupId("org.apache.maven.plugins");

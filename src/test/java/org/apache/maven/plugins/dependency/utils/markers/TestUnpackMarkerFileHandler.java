@@ -32,6 +32,15 @@ import org.apache.maven.plugin.testing.SilentLog;
 import org.apache.maven.plugins.dependency.fromConfiguration.ArtifactItem;
 import org.apache.maven.plugins.dependency.testUtils.DependencyArtifactStubFactory;
 import org.apache.maven.plugins.dependency.testUtils.stubs.StubUnpackFileMarkerHandler;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
     List<ArtifactItem> artifactItems = new ArrayList<>();
@@ -44,8 +53,8 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
 
     protected DependencyArtifactStubFactory stubFactory;
 
+    @BeforeEach
     protected void setUp() throws Exception {
-        super.setUp();
 
         testDir = new File(
                 getBasedir(),
@@ -78,6 +87,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         assertFalse(outputFolder.exists());
     }
 
+    @AfterEach
     protected void tearDown() throws IOException {
         FileUtils.deleteDirectory(this.outputFolder);
     }
@@ -87,6 +97,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
      *
      * @throws MojoExecutionException in case of an error.
      */
+    @Test
     public void testSetMarker() throws MojoExecutionException {
         UnpackFileMarkerHandler handler = new UnpackFileMarkerHandler(artifactItems.get(0), this.outputFolder);
         assertFalse(handler.isMarkerSet());
@@ -106,6 +117,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         assertFalse(handler.isMarkerSet());
     }
 
+    @Test
     public void testMarkerFile() throws MojoExecutionException, IOException {
         UnpackFileMarkerHandler handler = new UnpackFileMarkerHandler(artifactItems.get(0), this.outputFolder);
 
@@ -127,6 +139,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         assertFalse(handle.exists());
     }
 
+    @Test
     public void testMarkerTimeStamp() throws MojoExecutionException, IOException, InterruptedException {
         File theFile = new File(outputFolder, "theFile.jar");
         outputFolder.mkdirs();
@@ -150,6 +163,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         assertFalse(handler.isMarkerSet());
     }
 
+    @Test
     public void testMarkerFileException() {
         // this stub wraps the file with an object to throw exceptions
         StubUnpackFileMarkerHandler handler = new StubUnpackFileMarkerHandler(artifactItems.get(0), this.outputFolder);
@@ -161,6 +175,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         }
     }
 
+    @Test
     public void testGetterSetter() {
         UnpackFileMarkerHandler handler = new UnpackFileMarkerHandler(null, null);
         assertNull(handler.getArtifactItem());
@@ -174,6 +189,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         assertSame(outputFolder, handler.getMarkerFilesDirectory());
     }
 
+    @Test
     public void testNullParent() throws MojoExecutionException {
         // the parent isn't set so this will create the marker in the local
         // folder. We must clear the
@@ -186,6 +202,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         assertFalse(handler.isMarkerSet());
     }
 
+    @Test
     public void testIncludesMarker() throws MojoExecutionException, IOException {
         UnpackFileMarkerHandler handler = new UnpackFileMarkerHandler(artifactItems.get(1), outputFolder);
         File handle = handler.getMarkerFile();
@@ -208,6 +225,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         assertFalse(handle.exists());
     }
 
+    @Test
     public void testExcludesMarker() throws MojoExecutionException, IOException {
         UnpackFileMarkerHandler handler = new UnpackFileMarkerHandler(artifactItems.get(2), outputFolder);
         File handle = handler.getMarkerFile();
@@ -230,6 +248,7 @@ public class TestUnpackMarkerFileHandler extends AbstractMojoTestCase {
         assertFalse(handle.exists());
     }
 
+    @Test
     public void testIncludesExcludesMarker() throws MojoExecutionException, IOException {
         UnpackFileMarkerHandler handler = new UnpackFileMarkerHandler(artifactItems.get(3), outputFolder);
         File handle = handler.getMarkerFile();

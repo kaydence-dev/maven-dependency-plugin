@@ -43,6 +43,12 @@ import org.apache.maven.plugins.dependency.AbstractDependencyMojoTestCase;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.shared.dependency.graph.DependencyNode;
 import org.apache.maven.shared.dependency.graph.internal.DefaultDependencyNode;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Tests <code>TreeMojo</code>.
@@ -58,6 +64,7 @@ public class TestTreeMojo extends AbstractDependencyMojoTestCase {
      * @see org.apache.maven.plugin.testing.AbstractMojoTestCase#setUp()
      */
     @Override
+    @BeforeEach
     protected void setUp() throws Exception {
         // required for mojo lookups to work
         super.setUp("tree", false);
@@ -80,6 +87,7 @@ public class TestTreeMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of an error.
      */
+    @Test
     public void testTreeTestEnvironment() throws Exception {
         File testPom = new File(getBasedir(), "target/test-classes/unit/tree-test/plugin-config.xml");
         TreeMojo mojo = (TreeMojo) lookupMojo("tree", testPom);
@@ -110,6 +118,7 @@ public class TestTreeMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of an error.
      */
+    @Test
     public void testTreeDotSerializing() throws Exception {
         List<String> contents = runTreeMojo("tree1.dot", "dot");
         assertTrue(findString(contents, "digraph \"testGroupId:project:jar:1.0:compile\" {"));
@@ -125,6 +134,7 @@ public class TestTreeMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of an error.
      */
+    @Test
     public void testTreeGraphMLSerializing() throws Exception {
         List<String> contents = runTreeMojo("tree1.graphml", "graphml");
 
@@ -141,6 +151,7 @@ public class TestTreeMojo extends AbstractDependencyMojoTestCase {
      *
      * @throws Exception in case of an error.
      */
+    @Test
     public void testTreeTGFSerializing() throws Exception {
         List<String> contents = runTreeMojo("tree1.tgf", "tgf");
         assertTrue(findString(contents, "testGroupId:project:jar:1.0:compile"));
@@ -151,6 +162,7 @@ public class TestTreeMojo extends AbstractDependencyMojoTestCase {
     /**
      * Test the JSON format serialization on DependencyNodes with circular dependence
      */
+    @Test
     public void testTreeJsonCircularDependency() throws IOException {
         String outputFileName = testDir.getAbsolutePath() + "tree1.json";
         File outputFile = new File(outputFileName);
@@ -177,6 +189,7 @@ public class TestTreeMojo extends AbstractDependencyMojoTestCase {
     /*
      * Test parsing of Json output and verify all key-value pairs
      */
+    @Test
     public void testTreeJsonParsing() throws Exception {
         List<String> contents = runTreeMojo("tree2.json", "json");
 
